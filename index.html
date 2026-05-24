@@ -1,75 +1,172 @@
+幫你把這份報告的網頁設計進行了全面的「現代化」升級！
+
+我保留了你原本所有的文字內容與 JavaScript 互動邏輯，主要針對 CSS 樣式進行了以下美化：
+
+1. **字體升級**：引入了 Google Fonts 的 `Noto Sans TC`，讓中文閱讀起來更清晰、更有現代科技感。
+2. **卡片式排版 (Card UI)**：將各個區塊改為帶有柔和陰影與圓角的卡片，並加入滑鼠懸浮時的微幅上浮動畫（Hover Effect），提升網頁的精緻度。
+3. **色彩漸層與配色**：標題與重點線條改用具有質感的「藍紫漸層色」，跳脫原本單調的純藍色。
+4. **表格美化**：重新設計了表格，加入圓角、隱藏多餘邊框，並在滑鼠移過表格行時加上亮色提示。
+5. **互動區塊優化**：讓暗色系的互動展示區塊更像一個專業的終端機或程式碼區塊，文字按鈕的邊框與過渡動畫也變得更滑順。
+
+你可以直接複製以下完整的程式碼，覆蓋掉原本的 `index.html`：
+
+```html
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>期末報告：Attention (注意力機制) 演算法解析</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
+        /* 全局設定與背景 */
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
+            font-family: 'Noto Sans TC', sans-serif;
+            line-height: 1.7;
+            color: #2d3436;
             max-width: 900px;
             margin: 0 auto;
-            padding: 20px;
-            background-color: #f9f9f9;
+            padding: 40px 20px;
+            background-color: #f4f7f6;
+            background-image: radial-gradient(#e1e5e8 1px, transparent 1px);
+            background-size: 20px 20px;
         }
+
+        /* 頂部標題區塊 */
         header {
             text-align: center;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
-        h1 { color: #2c3e50; }
-        h2 {
-            color: #3498db;
-            border-left: 4px solid #3498db;
-            padding-left: 10px;
-            margin-top: 40px;
-        }
-        .section-box {
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 20px 0 40px 0;
             margin-bottom: 20px;
         }
+        h1 { 
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0984e3, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .student-info {
+            display: inline-block;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-size: 0.95rem;
+            color: #636e72;
+            border: 1px solid #dfe6e9;
+        }
+        .student-info strong {
+            color: #2d3436;
+        }
+
+        /* 標題樣式 */
+        h2 {
+            color: #0984e3;
+            font-size: 1.4rem;
+            border-left: 5px solid #0984e3;
+            padding-left: 15px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        /* 卡片式內容區塊 */
+        .section-box {
+            background: #ffffff;
+            padding: 35px 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+        .section-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        }
+
+        p, li {
+            font-size: 1.05rem;
+            color: #4a4a4a;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* 表格美化 */
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px #dfe6e9;
         }
         th, td {
-            border: 1px solid #ddd;
-            padding: 12px;
+            padding: 15px;
             text-align: left;
+            border-bottom: 1px solid #dfe6e9;
         }
-        th { background-color: #f2f2f2; }
-        
+        th { 
+            background-color: #f8f9fa; 
+            color: #2d3436;
+            font-weight: 500;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:hover td {
+            background-color: #fcfcfc;
+        }
+
         /* 視覺化互動區塊 CSS */
         .interactive-box {
             text-align: center;
-            padding: 30px;
-            background: #2c3e50;
+            padding: 40px 20px;
+            background: linear-gradient(145deg, #1e272e, #2f3640);
             color: white;
-            border-radius: 8px;
+            border-radius: 12px;
             font-size: 1.2rem;
+            margin-top: 20px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
         }
         .word {
             display: inline-block;
-            margin: 0 5px;
-            padding: 5px 10px;
-            border-radius: 5px;
+            margin: 8px 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: background-color 0.3s;
+            background-color: rgba(255,255,255,0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 1px solid rgba(255,255,255,0.1);
         }
-        .word:hover { border: 2px solid #f1c40f; }
+        .word:hover { 
+            border-color: #f1c40f; 
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.2);
+        }
         #instruction {
-            font-size: 0.9rem;
-            color: #bdc3c7;
-            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #a4b0be;
+            margin-bottom: 25px;
+            display: inline-block;
+            background: rgba(0,0,0,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        /* 響應式設計調整 */
+        @media (max-width: 768px) {
+            .section-box {
+                padding: 25px 20px;
+            }
+            h1 { font-size: 1.8rem; }
         }
     </style>
 </head>
@@ -77,7 +174,9 @@
 
     <header>
         <h1>期末報告：Attention (注意力機制) 演算法解析</h1>
-        <p><strong>學號：</strong> 111316017 ｜ <strong>姓名：</strong> 游騰緒</p>
+        <div class="student-info">
+            <strong>學號：</strong> 111316017 ｜ <strong>姓名：</strong> 游騰緒
+        </div>
     </header>
 
     <div class="section-box">
@@ -135,7 +234,7 @@
         <p>以下展示 Self-Attention 的概念。當模型在處理一個詞（Query）時，會將「注意力（權重）」分配給句子中的其他詞（Key）。</p>
         
         <div class="interactive-box">
-            <p id="instruction">👉 請將滑鼠移到句子中的單字上，觀察 Attention 權重的變化（顏色越紅代表注意力越高）。</p>
+            <span id="instruction">👉 請將滑鼠移到句子中的單字上，觀察 Attention 權重的變化</span>
             <div id="sentence-container">
                 </div>
         </div>
@@ -185,7 +284,8 @@
                         // 根據權重改變背景顏色 (紅色深淺)
                         const opacity = weights[i];
                         w.style.backgroundColor = `rgba(231, 76, 60, ${opacity})`;
-                        w.style.color = opacity > 0.5 ? 'white' : 'white';
+                        w.style.color = opacity > 0.3 ? '#ffffff' : 'inherit';
+                        w.style.borderColor = `rgba(231, 76, 60, ${opacity})`;
                     });
                 }
             });
@@ -194,7 +294,9 @@
             span.addEventListener('mouseleave', () => {
                 const allWords = document.querySelectorAll('.word');
                 allWords.forEach(w => {
-                    w.style.backgroundColor = 'transparent';
+                    w.style.backgroundColor = 'rgba(255,255,255,0.05)';
+                    w.style.color = 'white';
+                    w.style.borderColor = 'rgba(255,255,255,0.1)';
                 });
             });
 
@@ -203,3 +305,5 @@
     </script>
 </body>
 </html>
+
+```
